@@ -106,32 +106,52 @@
 
 # Problem Statement: Healthcare Patient Risk Assessment System
 
+# Problem Statement: Healthcare Patient Risk Assessment System
+
 name=input("Enter the patient name : ")
 age=int(input("Enter the patient age : "))
 temperature=float(input("Enter the body temperature (°C) : "))
 heart_rate=int(input("Enter the heart rate (BPM) : "))
 oxygen=int(input("Enter the oxygen saturation (SpO₂) : "))
 
-if oxygen<90 or temperature>40 :
-    risk="Critical"
-    recommendation="Immediately transfer the patient to ICU."
+if age<0 :
+    print("Invalid age entered.")
 
-elif (oxygen>=90 and oxygen<=94) or (temperature>=38 and temperature<=40) :
-    risk="High"
-    recommendation="Doctor consultation and hospital admission required."
+elif temperature<30 or temperature>45 :
+    print("Invalid body temperature entered.")
 
-elif heart_rate>100 or age>60 :
-    risk="Medium"
-    recommendation="Keep the patient under observation."
+elif heart_rate<=0 :
+    print("Invalid heart rate entered.")
+
+elif oxygen<0 or oxygen>100 :
+    print("Invalid oxygen level entered.")
 
 else :
-    risk="Low"
-    recommendation="Patient is healthy and can go home after consultation."
 
-print(f"Patient Name : {name}")
-print(f"Risk Level : {risk}")
-print(f"Recommendation : {recommendation}")
+    if oxygen<90 or temperature>40 :
+        risk="Critical"
+        recommendation="Immediately transfer the patient to ICU."
 
-if age>=75 :
-    print("Senior Citizen")
-    print("Priority Consultation Required")
+    elif (oxygen>=90 and oxygen<=94) or (temperature>=38 and temperature<=40) :
+        risk="High"
+        recommendation="Doctor consultation and hospital admission required."
+
+    elif heart_rate>100 or age>60 :
+        risk="Medium"
+        recommendation="Keep the patient under observation."
+
+    else :
+        risk="Low"
+        recommendation="Patient is healthy and can go home after consultation."
+
+    print(f"Patient Name : {name}")
+    print(f"Patient Age : {age}")
+    print(f"Body Temperature : {temperature} °C")
+    print(f"Heart Rate : {heart_rate} BPM")
+    print(f"Oxygen Saturation : {oxygen}%")
+    print(f"Risk Level : {risk}")
+    print(f"Recommendation : {recommendation}")
+
+    if age>=75 :
+        print("Senior Citizen")
+        print("Priority Consultation Required")
